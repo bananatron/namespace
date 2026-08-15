@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>scroll</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../namespace.css">
+<style>
+  html { background: transparent; }
+  body {
+    margin: 0;
+    padding: 22px 22px 44px;
+    background-color: var(--ns-paper);
+    background-image: var(--ns-dither-50);
+  }
+  .sheet {
+    padding: 22px 24px;
+    border: 1px solid var(--ns-ink);
+    background: var(--ns-paper);
+    box-shadow: 3px 3px 0 var(--ns-ink);
+  }
+  .sheet > h3 { margin-top: 0; }
+  .bare { padding: 0; border: 0; background: none; box-shadow: none; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+</style>
+</head>
+<body>
+<div class="sheet bare">
+  <div class="ns-window">
+    <div class="ns-window__bar">
+      <button class="ns-window__close" aria-label="Close"></button>
+      <span class="ns-window__title">console</span>
+      <button class="ns-window__zoom" aria-label="Zoom"></button>
+    </div>
+    <div class="ns-pane" style="height:186px">
+      <div class="ns-scroll">
+        <div class="ns-terminal">
+          <p>checking disk</p>
+          <p>rebuilding index</p>
+          <p>1,204 records</p>
+          <p>verifying</p>
+          <p>done in 0.4s</p>
+          <p>checking disk</p>
+          <p>rebuilding index</p>
+          <p>1,204 records</p>
+        </div>
+      </div>
+      <div class="ns-scrollbar">
+        <div class="ns-scrollbar__arrow is-up"></div>
+        <div class="ns-scrollbar__track"><div class="ns-scrollbar__thumb"></div></div>
+        <div class="ns-scrollbar__arrow is-down"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

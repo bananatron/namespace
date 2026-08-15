@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>tags</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../namespace.css">
+<style>
+  html { background: transparent; }
+  body {
+    margin: 0;
+    padding: 22px 22px 44px;
+    background-color: var(--ns-paper);
+    background-image: var(--ns-dither-50);
+  }
+  .sheet {
+    padding: 22px 24px;
+    border: 1px solid var(--ns-ink);
+    background: var(--ns-paper);
+    box-shadow: 3px 3px 0 var(--ns-ink);
+  }
+  .sheet > h3 { margin-top: 0; }
+  .bare { padding: 0; border: 0; background: none; box-shadow: none; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="ns-inline" style="margin-bottom:18px">
+    <span class="ns-tag">inbox</span>
+    <span class="ns-tag">chores</span>
+    <span class="ns-tag is-solid">urgent</span>
+  </div>
+  <div class="ns-inline" style="margin-bottom:18px">
+    <span class="ns-badge is-live">running</span>
+    <span class="ns-badge">draft</span>
+    <span class="ns-badge is-quiet">archived</span>
+  </div>
+  <div class="ns-inline">
+    <kbd>&#8984;</kbd><kbd>Shift</kbd><kbd>3</kbd>
+    <span class="ns-dim" style="font-size:.76rem">takes the picture</span>
+  </div>
+</div>
+</body>
+</html>

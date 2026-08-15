@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>feedback</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../namespace.css">
+<style>
+  html { background: transparent; }
+  body {
+    margin: 0;
+    padding: 22px 22px 44px;
+    background-color: var(--ns-paper);
+    background-image: var(--ns-dither-50);
+  }
+  .sheet {
+    padding: 22px 24px;
+    border: 1px solid var(--ns-ink);
+    background: var(--ns-paper);
+    box-shadow: 3px 3px 0 var(--ns-ink);
+  }
+  .sheet > h3 { margin-top: 0; }
+  .bare { padding: 0; border: 0; background: none; box-shadow: none; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+</style>
+</head>
+<body>
+<div class="sheet bare">
+  <div class="ns-alert" style="max-width:none;margin-bottom:22px">
+    <div class="ns-alert__icon">!</div>
+    <div class="ns-alert__body">
+      <p>The disk is full and cannot be written to.</p>
+      <div class="ns-actions is-end">
+        <button class="ns-button">Later</button>
+        <button class="ns-button is-primary">OK</button>
+      </div>
+    </div>
+  </div>
+  <div class="ns-flash is-notice" style="margin-bottom:14px">Saved to Macintosh HD.</div>
+  <div class="ns-flash is-error" style="margin-bottom:22px">Could not reach the server.</div>
+  <div class="ns-progress is-indeterminate" style="margin-bottom:12px"><div class="ns-progress__bar"></div></div>
+  <div class="ns-progress"><div class="ns-progress__bar" style="width:42%"></div></div>
+</div>
+</body>
+</html>

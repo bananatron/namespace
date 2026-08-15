@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>dither</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../namespace.css">
+<style>
+  html { background: transparent; }
+  body {
+    margin: 0;
+    padding: 22px 22px 44px;
+    background-color: var(--ns-paper);
+    background-image: var(--ns-dither-50);
+  }
+  .sheet {
+    padding: 22px 24px;
+    border: 1px solid var(--ns-ink);
+    background: var(--ns-paper);
+    box-shadow: 3px 3px 0 var(--ns-ink);
+  }
+  .sheet > h3 { margin-top: 0; }
+  .bare { padding: 0; border: 0; background: none; box-shadow: none; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <span class="ns-eyebrow" style="margin-bottom:10px">Five greys, no grey</span>
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px">
+    <div><div class="ns-dither-12" style="height:64px;border:1px solid var(--ns-ink)"></div><p class="ns-small" style="margin:5px 0 0">12%</p></div>
+    <div><div class="ns-dither-25" style="height:64px;border:1px solid var(--ns-ink)"></div><p class="ns-small" style="margin:5px 0 0">25%</p></div>
+    <div><div class="ns-dither-50" style="height:64px;border:1px solid var(--ns-ink)"></div><p class="ns-small" style="margin:5px 0 0">50%</p></div>
+    <div><div class="ns-dither-75" style="height:64px;border:1px solid var(--ns-ink)"></div><p class="ns-small" style="margin:5px 0 0">75%</p></div>
+    <div><div style="height:64px;border:1px solid var(--ns-ink);background:var(--ns-ink)"></div><p class="ns-small" style="margin:5px 0 0">100%</p></div>
+  </div>
+  <h2 style="margin-bottom:2px">Heading, Chicago first</h2>
+  <p style="margin:0 0 6px;font-size:.84rem">Body copy, mono always.</p>
+  <p class="ns-hint" style="margin:0 0 6px">a comment about the copy</p>
+  <p class="ns-dimmed" style="margin:0;font-size:.84rem">unavailable text is dithered, not faded</p>
+</div>
+</body>
+</html>

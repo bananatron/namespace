@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>tables</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../namespace.css">
+<style>
+  html { background: transparent; }
+  body {
+    margin: 0;
+    padding: 22px 22px 44px;
+    background-color: var(--ns-paper);
+    background-image: var(--ns-dither-50);
+  }
+  .sheet {
+    padding: 22px 24px;
+    border: 1px solid var(--ns-ink);
+    background: var(--ns-paper);
+    box-shadow: 3px 3px 0 var(--ns-ink);
+  }
+  .sheet > h3 { margin-top: 0; }
+  .bare { padding: 0; border: 0; background: none; box-shadow: none; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <table class="ns-table" style="margin-bottom:18px">
+    <thead><tr><th>Name</th><th>Kind</th><th class="ns-num">Size</th><th>Modified</th></tr></thead>
+    <tbody>
+      <tr><td>notes.txt</td><td>document</td><td class="ns-num">4 K</td><td>1991/03/12</td></tr>
+      <tr class="is-selected"><td>ledger.dat</td><td>data</td><td class="ns-num">96 K</td><td>1991/03/14</td></tr>
+      <tr><td>readme</td><td>text</td><td class="ns-num">1 K</td><td>1991/02/28</td></tr>
+    </tbody>
+  </table>
+
+  <a class="ns-row" href="#">
+    <input class="ns-checkbox" type="checkbox" aria-label="done">
+    <span class="ns-row__body">
+      <span class="ns-row__title">Rebuild the desktop file</span>
+      <span class="ns-row__meta">due today</span>
+    </span>
+    <span class="ns-tag">chores</span>
+  </a>
+  <a class="ns-row is-done" href="#">
+    <input class="ns-checkbox" type="checkbox" checked aria-label="done">
+    <span class="ns-row__body">
+      <span class="ns-row__title">Zap the parameter RAM</span>
+      <span class="ns-row__meta">done 09:12</span>
+    </span>
+    <span class="ns-tag">chores</span>
+  </a>
+</div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>tabs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../namespace.css">
+<style>
+  html { background: transparent; }
+  body {
+    margin: 0;
+    padding: 22px 22px 44px;
+    background-color: var(--ns-paper);
+    background-image: var(--ns-dither-50);
+  }
+  .sheet {
+    padding: 22px 24px;
+    border: 1px solid var(--ns-ink);
+    background: var(--ns-paper);
+    box-shadow: 3px 3px 0 var(--ns-ink);
+  }
+  .sheet > h3 { margin-top: 0; }
+  .bare { padding: 0; border: 0; background: none; box-shadow: none; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+</style>
+</head>
+<body>
+<div class="sheet bare">
+  <div style="margin-bottom:22px">
+    <div class="ns-tabs">
+      <span class="ns-tab is-active">General</span>
+      <span class="ns-tab">Sharing</span>
+      <span class="ns-tab">Memory</span>
+    </div>
+    <div class="ns-tab-panel">
+      <p style="margin:0 0 10px;font-size:.82rem">Tabs sit on the panel like paper on paper.</p>
+      <details class="ns-details" open>
+        <summary>Advanced</summary>
+        <p class="ns-hint" style="margin-top:6px">these settings are rarely needed</p>
+      </details>
+    </div>
+  </div>
+  <div class="ns-empty"><strong>Nothing here yet</strong>Make one and it will appear.</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>namespace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="namespace.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>▤</text></svg>">
+<style>
+  body { background-color: var(--ns-paper); background-image: var(--ns-dither-50); }
+  .doc {
+    width: min(100%, 58rem);
+    margin: 1.5rem auto 3rem;
+    padding: 2rem clamp(1rem, 4vw, 2.5rem) 3rem;
+    border: 1px solid var(--ns-ink);
+    background: var(--ns-paper);
+    box-shadow: 3px 3px 0 var(--ns-ink);
+  }
+  .doc > section { margin-bottom: 2.5rem; }
+  .swatch { display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: 8px; }
+  .swatch div { height: 54px; border: 1px solid var(--ns-ink); }
+  .swatch p { margin: 4px 0 0; font-size: 0.62rem; }
+</style>
+</head>
+<body>
+
+<nav class="ns-menubar">
+  <span class="ns-menubar__item ns-menubar__mark">&#9632;</span>
+  <a class="ns-menubar__item is-open" href="#top">File</a>
+  <a class="ns-menubar__item" href="#controls">Edit</a>
+  <a class="ns-menubar__item" href="#chrome">View</a>
+  <a class="ns-menubar__item" href="#feedback">Special</a>
+  <span class="ns-menubar__gap"></span>
+  <span class="ns-menubar__item">namespace 1.0</span>
+</nav>
+
+<div class="doc" id="top">
+
+  <section>
+    <h1>namespace</h1>
+    <p>A one file component library where a terminal and a 1984 Macintosh share the same screen.</p>
+    <div class="ns-inline">
+      <span class="ns-badge is-live">1 bit</span>
+      <span class="ns-badge">no javascript</span>
+      <span class="ns-badge">no build</span>
+    </div>
+  </section>
+
+  <!-- CHROME ------------------------------------------------------------- -->
+  <section id="chrome">
+    <span class="ns-eyebrow">Chrome</span>
+    <h2>Windows</h2>
+
+    <div class="ns-stack">
+      <div class="ns-window">
+        <div class="ns-window__bar">
+          <button class="ns-window__close" aria-label="Close"></button>
+          <span class="ns-window__title">Untitled&nbsp;1</span>
+          <button class="ns-window__zoom" aria-label="Zoom"></button>
+        </div>
+        <div class="ns-terminal">
+          <p>welcome back.</p>
+          <p>six things due, two of them today.</p>
+          <p class="is-out">press <kbd>1</kbd> to begin<span class="ns-cursor">_</span></p>
+        </div>
+        <div class="ns-window__footer">
+          <span>3 items</span>
+          <span>18.4 MB free</span>
+        </div>
+      </div>
+
+      <div class="ns-window is-inactive">
+        <div class="ns-window__bar">
+          <button class="ns-window__close" aria-label="Close"></button>
+          <span class="ns-window__title">Background</span>
+          <button class="ns-window__zoom" aria-label="Zoom"></button>
+        </div>
+        <div class="ns-window__body">
+          <p style="margin:0;font-size:.82rem">An unfocused window drops its stripes and its shadow.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUTTONS ------------------------------------------------------------ -->
+  <section id="controls">
+    <span class="ns-eyebrow">Controls</span>
+    <h2>Buttons</h2>
+    <div class="ns-box is-hard">
+      <div class="ns-actions">
+        <button class="ns-button">Cancel</button>
+        <button class="ns-button is-primary">OK</button>
+        <button class="ns-button is-danger">Erase Disk</button>
+        <button class="ns-button is-disabled">Unavailable</button>
+        <button class="ns-button is-small">Small</button>
+        <button class="ns-button is-tiny">Tiny</button>
+        <button class="ns-button is-link">a plain link</button>
+      </div>
+      <hr>
+      <div class="ns-button-group">
+        <button class="ns-button is-active">Day</button>
+        <button class="ns-button">Week</button>
+        <button class="ns-button">Month</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMS -------------------------------------------------------------- -->
+  <section>
+    <span class="ns-eyebrow">Controls</span>
+    <h2>Forms</h2>
+    <div class="ns-box is-hard">
+      <div class="ns-field">
+        <label for="f1">Name</label>
+        <input id="f1" type="text" placeholder="Grace Hopper">
+      </div>
+
+      <div class="ns-field is-invalid">
+        <label for="f2">Address</label>
+        <input id="f2" type="email" value="not-an-email">
+        <p class="ns-hint">that is not an address</p>
+      </div>
+
+      <div class="ns-field">
+        <label for="f3">Disk</label>
+        <select id="f3">
+          <option>Macintosh HD</option>
+          <option>System Folder</option>
+        </select>
+      </div>
+
+      <div class="ns-field">
+        <label for="f4">Notes</label>
+        <textarea id="f4" placeholder="Type here."></textarea>
+      </div>
+
+      <div class="ns-field">
+        <label>Options</label>
+        <div class="ns-choice"><input class="ns-checkbox" type="checkbox" id="c1" checked><label for="c1">Verify backups</label></div>
+        <div class="ns-choice"><input class="ns-checkbox" type="checkbox" id="c2"><label for="c2">Play sound</label></div>
+        <div class="ns-choice"><input class="ns-radio" type="radio" name="r" id="r1" checked><label for="r1">Every hour</label></div>
+        <div class="ns-choice"><input class="ns-radio" type="radio" name="r" id="r2"><label for="r2">Every day</label></div>
+      </div>
+
+      <div class="ns-field">
+        <label for="f5">Volume</label>
+        <input id="f5" type="range" value="60">
+      </div>
+
+      <div class="ns-actions is-end">
+        <button class="ns-button">Cancel</button>
+        <button class="ns-button is-primary">Save</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATA --------------------------------------------------------------- -->
+  <section>
+    <span class="ns-eyebrow">Data</span>
+    <h2>Tables and rows</h2>
+    <div class="ns-box is-hard">
+      <table class="ns-table">
+        <thead>
+          <tr><th>Name</th><th>Kind</th><th class="ns-num">Size</th><th>Modified</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>notes.txt</td><td>document</td><td class="ns-num">4 K</td><td>1991/03/12</td></tr>
+          <tr class="is-selected"><td>ledger.dat</td><td>data</td><td class="ns-num">96 K</td><td>1991/03/14</td></tr>
+          <tr><td>readme</td><td>text</td><td class="ns-num">1 K</td><td>1991/02/28</td></tr>
+        </tbody>
+      </table>
+      <hr>
+      <a class="ns-row" href="#">
+        <input class="ns-checkbox" type="checkbox" aria-label="done">
+        <span class="ns-row__body">
+          <span class="ns-row__title">Rebuild the desktop file</span>
+          <span class="ns-row__meta">due today</span>
+        </span>
+        <span class="ns-tag">chores</span>
+      </a>
+      <a class="ns-row is-done" href="#">
+        <input class="ns-checkbox" type="checkbox" checked aria-label="done">
+        <span class="ns-row__body">
+          <span class="ns-row__title">Zap the parameter RAM</span>
+          <span class="ns-row__meta">done 09:12</span>
+        </span>
+        <span class="ns-tag">chores</span>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <span class="ns-eyebrow">Data</span>
+    <h2>Stats and activity</h2>
+    <div class="ns-stack">
+      <div class="ns-stats">
+        <div class="ns-stat is-inverted"><span class="ns-eyebrow">Today</span><strong>14</strong></div>
+        <div class="ns-stat"><span class="ns-eyebrow">Week</span><strong>63</strong></div>
+        <div class="ns-stat"><span class="ns-eyebrow">Streak</span><strong>9</strong></div>
+      </div>
+      <div class="ns-grid" id="grid"></div>
+      <div class="ns-meter"><div style="width:64%"></div></div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK ----------------------------------------------------------- -->
+  <section id="feedback">
+    <span class="ns-eyebrow">Feedback</span>
+    <h2>Alerts, menus and progress</h2>
+    <div class="ns-stack">
+      <div class="ns-alert">
+        <div class="ns-alert__icon">!</div>
+        <div class="ns-alert__body">
+          <p>The disk is full and cannot be written to.</p>
+          <div class="ns-actions is-end">
+            <button class="ns-button">Later</button>
+            <button class="ns-button is-primary">OK</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ns-flash is-notice">Saved to Macintosh HD.</div>
+      <div class="ns-flash is-error">Could not reach the server.</div>
+
+      <div class="ns-menu" style="width:14rem">
+        <a class="ns-menu__item" href="#">New Window <span>&#8984;N</span></a>
+        <a class="ns-menu__item" href="#">Open <span>&#8984;O</span></a>
+        <div class="ns-menu__sep"></div>
+        <span class="ns-menu__item is-disabled">Print <span>&#8984;P</span></span>
+        <a class="ns-menu__item" href="#">Get Info <span>&#8984;I</span></a>
+      </div>
+
+      <div class="ns-progress is-indeterminate"><div class="ns-progress__bar"></div></div>
+      <div class="ns-progress"><div class="ns-progress__bar" style="width:42%"></div></div>
+    </div>
+  </section>
+
+  <!-- FOUNDATIONS -------------------------------------------------------- -->
+  <section>
+    <span class="ns-eyebrow">Foundations</span>
+    <h2>Dither</h2>
+    <div class="swatch">
+      <div><div class="ns-dither-12" style="height:100%"></div></div>
+      <div><div class="ns-dither-25" style="height:100%"></div></div>
+      <div><div class="ns-dither-50" style="height:100%"></div></div>
+      <div><div class="ns-dither-75" style="height:100%"></div></div>
+      <div style="background:var(--ns-ink)"></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="ns-eyebrow">Foundations</span>
+    <h2>Tabs</h2>
+    <div>
+      <div class="ns-tabs">
+        <span class="ns-tab is-active">General</span>
+        <span class="ns-tab">Sharing</span>
+        <span class="ns-tab">Memory</span>
+      </div>
+      <div class="ns-tab-panel">
+        <p style="margin:0;font-size:.82rem">Tabs sit on the panel like paper on paper.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="ns-eyebrow">Foundations</span>
+    <h2>Empty and disclosure</h2>
+    <div class="ns-stack">
+      <div class="ns-empty"><strong>Nothing here yet</strong>Make one and it will appear.</div>
+      <details class="ns-details" open>
+        <summary>Advanced</summary>
+        <p class="ns-hint">these settings are rarely needed</p>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // Fills the activity grid with a repeatable pattern. Demo only.
+  var g = document.getElementById('grid'), s = 7;
+  for (var i = 0; i < 175; i++) {
+    s = (s * 31 + 17) % 101;
+    var lvl = s < 42 ? 0 : s < 62 ? 1 : s < 79 ? 2 : s < 92 ? 3 : 4;
+    g.insertAdjacentHTML('beforeend', '<i class="lvl-' + lvl + '"></i>');
+  }
+</script>
+</body>
+</html>

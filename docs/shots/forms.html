@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>forms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../namespace.css">
+<style>
+  html { background: transparent; }
+  body {
+    margin: 0;
+    padding: 22px 22px 44px;
+    background-color: var(--ns-paper);
+    background-image: var(--ns-dither-50);
+  }
+  .sheet {
+    padding: 22px 24px;
+    border: 1px solid var(--ns-ink);
+    background: var(--ns-paper);
+    box-shadow: 3px 3px 0 var(--ns-ink);
+  }
+  .sheet > h3 { margin-top: 0; }
+  .bare { padding: 0; border: 0; background: none; box-shadow: none; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="cols">
+    <div>
+      <div class="ns-field">
+        <label for="a">Name</label>
+        <input id="a" type="text" value="Grace Hopper">
+      </div>
+      <div class="ns-field is-invalid">
+        <label for="b">Address</label>
+        <input id="b" type="email" value="not-an-email">
+        <p class="ns-hint">that is not an address</p>
+      </div>
+      <div class="ns-field">
+        <label for="c">Disk</label>
+        <select id="c"><option>Macintosh HD</option></select>
+      </div>
+      <div class="ns-field" style="margin-bottom:0">
+        <label for="d">Volume</label>
+        <input id="d" type="range" value="60">
+      </div>
+    </div>
+    <div>
+      <div class="ns-field">
+        <label for="e">Notes</label>
+        <textarea id="e" style="min-height:5rem">Backed up Tuesday.</textarea>
+      </div>
+      <div class="ns-field" style="margin-bottom:0">
+        <label>Options</label>
+        <div class="ns-choice"><input class="ns-checkbox" type="checkbox" id="f" checked><label for="f">Verify backups</label></div>
+        <div class="ns-choice"><input class="ns-checkbox" type="checkbox" id="g"><label for="g">Play sound</label></div>
+        <div class="ns-choice"><input class="ns-radio" type="radio" name="n" id="h" checked><label for="h">Every hour</label></div>
+        <div class="ns-choice"><input class="ns-radio" type="radio" name="n" id="i"><label for="i">Every day</label></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

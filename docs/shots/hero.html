@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>hero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../namespace.css">
+<style>
+  html { background: transparent; }
+  body {
+    margin: 0;
+    padding: 22px 22px 44px;
+    background-color: var(--ns-paper);
+    background-image: var(--ns-dither-50);
+  }
+  .sheet {
+    padding: 22px 24px;
+    border: 1px solid var(--ns-ink);
+    background: var(--ns-paper);
+    box-shadow: 3px 3px 0 var(--ns-ink);
+  }
+  .sheet > h3 { margin-top: 0; }
+  .bare { padding: 0; border: 0; background: none; box-shadow: none; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+</style>
+</head>
+<body>
+<div class="sheet bare">
+  <div class="ns-window">
+    <div class="ns-window__bar">
+      <button class="ns-window__close" aria-label="Close"></button>
+      <span class="ns-window__title">namespace</span>
+      <button class="ns-window__zoom" aria-label="Zoom"></button>
+    </div>
+    <nav class="ns-menubar" style="border-top:0">
+      <span class="ns-menubar__item ns-menubar__mark">&#9632;</span>
+      <span class="ns-menubar__item is-open">File</span>
+      <span class="ns-menubar__item">Edit</span>
+      <span class="ns-menubar__item">View</span>
+      <span class="ns-menubar__gap"></span>
+      <span class="ns-menubar__item">1 bit</span>
+    </nav>
+    <div class="ns-terminal">
+      <p>a component library for people who miss both.</p>
+      <p>the terminal, and the beige box it ran on.</p>
+      <p class="is-out"><span class="ns-cursor">_</span></p>
+    </div>
+    <div style="padding:0 16px 16px">
+      <div class="ns-actions">
+        <button class="ns-button">Cancel</button>
+        <button class="ns-button is-primary">Install</button>
+        <span class="ns-badge is-live">no build</span>
+        <span class="ns-tag">1bit</span>
+        <kbd>&#8984;</kbd><kbd>N</kbd>
+      </div>
+    </div>
+    <div class="ns-window__footer"><span>12 components</span><span>one file</span></div>
+  </div>
+</div>
+</body>
+</html>

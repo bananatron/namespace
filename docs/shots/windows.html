@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>windows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../namespace.css">
+<style>
+  html { background: transparent; }
+  body {
+    margin: 0;
+    padding: 22px 22px 44px;
+    background-color: var(--ns-paper);
+    background-image: var(--ns-dither-50);
+  }
+  .sheet {
+    padding: 22px 24px;
+    border: 1px solid var(--ns-ink);
+    background: var(--ns-paper);
+    box-shadow: 3px 3px 0 var(--ns-ink);
+  }
+  .sheet > h3 { margin-top: 0; }
+  .bare { padding: 0; border: 0; background: none; box-shadow: none; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+</style>
+</head>
+<body>
+<div class="sheet bare">
+  <div class="ns-window" style="margin-bottom:22px">
+    <div class="ns-window__bar">
+      <button class="ns-window__close" aria-label="Close"></button>
+      <span class="ns-window__title">Macintosh HD</span>
+      <button class="ns-window__shade" aria-label="Shade"></button>
+      <button class="ns-window__zoom" aria-label="Zoom"></button>
+    </div>
+    <div class="ns-window__body">
+      <p style="margin:0;font-size:.82rem">The focused window keeps six stripes, both boxes and a hard shadow.</p>
+    </div>
+    <div class="ns-window__footer"><span>3 items</span><span>18.4 MB free</span></div>
+  </div>
+
+  <div class="ns-window is-inactive">
+    <div class="ns-window__bar">
+      <button class="ns-window__close" aria-label="Close"></button>
+      <span class="ns-window__title">Behind</span>
+      <button class="ns-window__zoom" aria-label="Zoom"></button>
+    </div>
+    <div class="ns-window__body">
+      <p style="margin:0;font-size:.82rem">The one behind loses all three.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>
