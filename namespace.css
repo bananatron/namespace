@@ -23,12 +23,21 @@
 
   /* Metrics */
   --ns-unit: 4px;
-  --ns-radius: 0px;          /* data surfaces stay square */
-  --ns-radius-button: 6px;   /* controls get System 7 corners */
   --ns-border: 1px;
   --ns-chrome-height: 22px;
   --ns-shadow: 2px 2px 0 var(--ns-ink);
   --ns-shadow-deep: 4px 4px 0 var(--ns-ink);
+
+  /* Two corners, not four. Controls get one small modern radius and
+     surfaces stay square, so nothing has to guess. */
+  --ns-radius: 3px;
+  --ns-radius-surface: 0px;
+
+  /* Control heights. Everything you can click lands on one of these three,
+     so a button, an input and a tag never disagree about the baseline. */
+  --ns-h-lg: 28px;
+  --ns-h-md: 24px;
+  --ns-h-sm: 20px;
 
   /* Type */
   --ns-font-ui: "ChicagoFLF", "Chicago", "Charcoal", "Geneva", "IBM Plex Mono",
@@ -36,6 +45,12 @@
   --ns-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
     "Liberation Mono", monospace;
   --ns-size: 15px;
+
+  /* Type scale. Four steps, nothing in between them. */
+  --ns-text-xs: 0.7rem;
+  --ns-text-sm: 0.8rem;
+  --ns-text-md: 0.9rem;
+  --ns-text-lg: 1.1rem;
 
   /* Ordered dither patterns, drawn as pixels rather than faked with opacity. */
   --ns-dither-12: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1H0zM2 2h1v1H2z' fill='%23000'/%3E%3C/svg%3E");
@@ -160,7 +175,7 @@ pre {
 
 small,
 .ns-small {
-  font-size: 0.72rem;
+  font-size: var(--ns-text-xs);
 }
 
 /* Small capital labels used above panels and stats. */
@@ -168,7 +183,7 @@ small,
   display: block;
   color: var(--ns-ink-soft);
   font-family: var(--ns-font-ui);
-  font-size: 0.64rem;
+  font-size: var(--ns-text-xs);
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
@@ -212,7 +227,7 @@ small,
   border-bottom: 1px solid var(--ns-ink);
   background: var(--ns-paper);
   font-family: var(--ns-font-ui);
-  font-size: 0.72rem;
+  font-size: var(--ns-text-sm);
   -webkit-font-smoothing: none;
   user-select: none;
 }
@@ -264,7 +279,7 @@ small,
   background-repeat: repeat-x;
   background-size: 100% 12px;
   font-family: var(--ns-font-ui);
-  font-size: 0.7rem;
+  font-size: var(--ns-text-sm);
   -webkit-font-smoothing: none;
   user-select: none;
 }
@@ -283,46 +298,77 @@ small,
   white-space: nowrap;
 }
 
-/* The close and zoom boxes sit on the stripes with a paper gap around them. */
+/* Title bar controls sit on the stripes with a paper gap around them. The
+   original Mac left these boxes empty and expected you to know. These carry
+   the marks people read now: close is an X, zoom is a square, shade is a bar.
+   Only close is expected. The other two are optional. */
 .ns-window__close,
 .ns-window__zoom,
 .ns-window__shade {
   position: relative;
   flex: 0 0 auto;
-  width: 11px;
-  height: 11px;
+  width: 14px;
+  height: 14px;
   padding: 0;
-  border: 1px solid var(--ns-ink);
-  border-radius: 0;
+  border: 1px solid currentColor;
+  border-radius: var(--ns-radius);
   background: var(--ns-paper);
   box-shadow: 0 0 0 2px var(--ns-paper);
+  color: var(--ns-ink);
   cursor: pointer;
+}
+
+.ns-window__close:hover,
+.ns-window__zoom:hover,
+.ns-window__shade:hover {
+  background: var(--ns-ink);
+  color: var(--ns-paper);
 }
 
 .ns-window__close:active,
 .ns-window__zoom:active,
 .ns-window__shade:active {
-  background: var(--ns-ink);
+  background: var(--ns-ink-soft);
+  color: var(--ns-paper);
 }
 
-/* Zoom carries a small square in its top left corner. */
+/* The X, drawn rather than typed so it stays crisp and inverts on hover. */
+.ns-window__close::before,
+.ns-window__close::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 1px;
+  background: currentColor;
+}
+
+.ns-window__close::before { transform: translate(-50%, -50%) rotate(45deg); }
+.ns-window__close::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
+/* Zoom carries a square. */
 .ns-window__zoom::after {
   content: "";
   position: absolute;
-  inset: 0 auto auto 0;
-  width: 5px;
-  height: 5px;
-  border-right: 1px solid var(--ns-ink);
-  border-bottom: 1px solid var(--ns-ink);
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border: 1px solid currentColor;
+  transform: translate(-50%, -50%);
 }
 
-/* Windowshade carries a single horizontal rule. */
+/* Shade carries a single bar. */
 .ns-window__shade::after {
   content: "";
   position: absolute;
-  inset: 3px 1px auto 1px;
+  top: 50%;
+  left: 50%;
+  width: 8px;
   height: 1px;
-  background: var(--ns-ink);
+  background: currentColor;
+  transform: translate(-50%, -50%);
 }
 
 .ns-window__body {
@@ -337,7 +383,7 @@ small,
   padding: calc(var(--ns-unit) * 1.5) calc(var(--ns-unit) * 3);
   border-top: 1px solid var(--ns-ink);
   color: var(--ns-ink-soft);
-  font-size: 0.66rem;
+  font-size: var(--ns-text-xs);
 }
 
 /* An unfocused window loses its stripes, exactly like System 7. */
@@ -367,7 +413,7 @@ small,
 .ns-box {
   padding: calc(var(--ns-unit) * 4);
   border: 1px solid var(--ns-rule);
-  border-radius: var(--ns-radius);
+  border-radius: var(--ns-radius-surface);
   background: var(--ns-paper);
   color: var(--ns-ink);
 }
@@ -393,7 +439,7 @@ small,
 .ns-group > legend {
   padding: 0 calc(var(--ns-unit) * 1.5);
   font-family: var(--ns-font-ui);
-  font-size: 0.66rem;
+  font-size: var(--ns-text-xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -402,6 +448,8 @@ small,
    8. BUTTONS
    ========================================================================== */
 
+/* Every variant is the same box. A primary button is a colour change and
+   nothing else, so a row of buttons never steps up and down. */
 .ns-button,
 button.ns-button,
 input[type="submit"].ns-button {
@@ -409,16 +457,17 @@ input[type="submit"].ns-button {
   align-items: center;
   justify-content: center;
   gap: calc(var(--ns-unit) * 1.5);
-  min-height: 26px;
-  padding: 3px 14px;
+  min-height: var(--ns-h-lg);
+  margin: 0;
+  padding: 0 12px;
   border: 1px solid var(--ns-ink);
-  border-radius: var(--ns-radius-button);
+  border-radius: var(--ns-radius);
   background: var(--ns-paper);
   color: var(--ns-ink);
   font-family: var(--ns-font-ui);
-  font-size: 0.74rem;
+  font-size: var(--ns-text-sm);
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -435,12 +484,9 @@ input[type="submit"].ns-button {
   color: var(--ns-paper);
 }
 
-/* The default button wears the ring that tells you what Return does. */
 .ns-button.is-primary {
-  margin: 6px;
   background: var(--ns-ink);
   color: var(--ns-paper);
-  box-shadow: 0 0 0 2px var(--ns-paper), 0 0 0 4px var(--ns-ink);
 }
 
 .ns-button.is-primary:hover {
@@ -477,8 +523,8 @@ input[type="submit"].ns-button {
   color: var(--ns-danger);
 }
 
-.ns-button.is-small { min-height: 22px; padding: 1px 10px; font-size: 0.68rem; }
-.ns-button.is-tiny { min-height: 18px; padding: 0 7px; font-size: 0.62rem; }
+.ns-button.is-small { min-height: var(--ns-h-md); padding: 0 10px; font-size: var(--ns-text-xs); }
+.ns-button.is-tiny { min-height: var(--ns-h-sm); padding: 0 8px; font-size: var(--ns-text-xs); }
 .ns-button.is-square { border-radius: 0; }
 .ns-button.is-block { display: flex; width: 100%; }
 
@@ -511,11 +557,11 @@ input[type="submit"].ns-button {
 }
 
 .ns-button-group .ns-button:first-child {
-  border-radius: var(--ns-radius-button) 0 0 var(--ns-radius-button);
+  border-radius: var(--ns-radius) 0 0 var(--ns-radius);
 }
 
 .ns-button-group .ns-button:last-child {
-  border-radius: 0 var(--ns-radius-button) var(--ns-radius-button) 0;
+  border-radius: 0 var(--ns-radius) var(--ns-radius) 0;
 }
 
 .ns-button-group .ns-button.is-active {
@@ -549,7 +595,7 @@ input[type="submit"].ns-button {
   margin: 0 0 calc(var(--ns-unit) * 1);
   color: var(--ns-ink-soft);
   font-family: var(--ns-font-ui);
-  font-size: 0.66rem;
+  font-size: var(--ns-text-xs);
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
@@ -575,14 +621,14 @@ input[type="submit"].ns-button {
 .ns-field textarea,
 .ns-field select {
   width: 100%;
-  min-height: 26px;
+  min-height: var(--ns-h-lg);
   padding: 4px 8px;
   border: 1px solid var(--ns-ink);
-  border-radius: 0;
+  border-radius: var(--ns-radius);
   background: var(--ns-paper);
   color: var(--ns-ink);
   font-family: var(--ns-font-mono);
-  font-size: 0.82rem;
+  font-size: var(--ns-text-md);
   caret-color: var(--ns-ink);
 }
 
@@ -620,12 +666,12 @@ input[type="submit"].ns-button {
 /* Checkboxes get the X. That is the part everybody remembers. */
 .ns-field input[type="checkbox"],
 .ns-checkbox {
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   margin: 0 6px 0 0;
   padding: 0;
   border: 1px solid var(--ns-ink);
-  border-radius: 0;
+  border-radius: var(--ns-radius);
   background: var(--ns-paper);
   appearance: none;
   cursor: pointer;
@@ -640,8 +686,8 @@ input[type="submit"].ns-button {
 
 .ns-field input[type="radio"],
 .ns-radio {
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   margin: 0 6px 0 0;
   padding: 0;
   border: 1px solid var(--ns-ink);
@@ -661,15 +707,15 @@ input[type="submit"].ns-button {
 .ns-choice {
   display: flex;
   align-items: center;
-  margin-bottom: calc(var(--ns-unit) * 1.5);
-  font-size: 0.8rem;
+  min-height: var(--ns-h-md);
+  font-size: var(--ns-text-md);
 }
 
 .ns-choice label {
   margin: 0;
   color: var(--ns-ink);
   font-family: var(--ns-font-mono);
-  font-size: 0.8rem;
+  font-size: var(--ns-text-md);
   letter-spacing: 0;
   text-transform: none;
 }
@@ -733,7 +779,7 @@ input[type="submit"].ns-button {
 .ns-hint {
   margin: calc(var(--ns-unit) * 1) 0 0;
   color: var(--ns-ink-soft);
-  font-size: 0.7rem;
+  font-size: var(--ns-text-xs);
 }
 
 .ns-hint::before {
@@ -754,15 +800,19 @@ input[type="submit"].ns-button {
    10. TAGS, BADGES AND KEYS
    ========================================================================== */
 
+/* Tags, badges and keys share one height, one size and one line box, so
+   they sit on the same line as each other without drifting. */
 .ns-tag {
   display: inline-flex;
   align-items: center;
-  min-height: 17px;
-  padding: 0 5px;
+  min-height: var(--ns-h-sm);
+  padding: 0 6px;
   border: 1px solid var(--ns-rule);
+  border-radius: var(--ns-radius);
   background: var(--ns-paper);
   color: var(--ns-ink-soft);
-  font-size: 0.62rem;
+  font-size: var(--ns-text-xs);
+  line-height: 1;
   letter-spacing: 0.04em;
   text-decoration: none;
   white-space: nowrap;
@@ -792,12 +842,14 @@ input[type="submit"].ns-button {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-height: 17px;
+  min-height: var(--ns-h-sm);
   padding: 0 6px;
   border: 1px solid var(--ns-ink);
+  border-radius: var(--ns-radius);
   background: var(--ns-paper);
   font-family: var(--ns-font-ui);
-  font-size: 0.6rem;
+  font-size: var(--ns-text-xs);
+  line-height: 1;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -821,16 +873,16 @@ kbd {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 4px;
+  min-width: var(--ns-h-sm);
+  height: var(--ns-h-sm);
+  padding: 0 5px;
   border: 1px solid var(--ns-ink);
-  border-radius: 3px;
+  border-radius: var(--ns-radius);
   background: var(--ns-paper);
   box-shadow: 1px 1px 0 var(--ns-ink);
   color: var(--ns-ink);
   font-family: var(--ns-font-ui);
-  font-size: 0.62rem;
+  font-size: var(--ns-text-xs);
   line-height: 1;
   text-transform: uppercase;
 }
@@ -842,15 +894,16 @@ kbd {
 .ns-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.8rem;
+  font-size: var(--ns-text-md);
 }
 
 .ns-table th {
-  padding: 4px 6px;
+  height: var(--ns-h-md);
+  padding: 0 6px;
   border-bottom: 1px solid var(--ns-ink);
   color: var(--ns-ink-soft);
   font-family: var(--ns-font-ui);
-  font-size: 0.62rem;
+  font-size: var(--ns-text-xs);
   font-weight: 400;
   letter-spacing: 0.08em;
   text-align: left;
@@ -858,7 +911,8 @@ kbd {
 }
 
 .ns-table td {
-  padding: 7px 6px;
+  height: calc(var(--ns-h-lg) + 6px);
+  padding: 0 6px;
   border-bottom: 1px solid var(--ns-rule);
 }
 
@@ -901,7 +955,7 @@ kbd {
   margin: 0;
   overflow: hidden;
   font-family: var(--ns-font-mono);
-  font-size: 0.84rem;
+  font-size: var(--ns-text-md);
   font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -911,7 +965,7 @@ kbd {
   display: block;
   margin: 0;
   color: var(--ns-ink-soft);
-  font-size: 0.68rem;
+  font-size: var(--ns-text-xs);
 }
 
 .ns-row.is-done .ns-row__title {
@@ -931,14 +985,18 @@ kbd {
 }
 
 .ns-tab {
-  padding: 3px 12px;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ns-h-md);
+  padding: 0 12px;
   border: 1px solid var(--ns-ink);
   border-bottom: 0;
-  border-radius: 5px 5px 0 0;
+  border-radius: var(--ns-radius) var(--ns-radius) 0 0;
   background: var(--ns-wash);
   color: var(--ns-ink-soft);
   font-family: var(--ns-font-ui);
-  font-size: 0.68rem;
+  font-size: var(--ns-text-sm);
+  line-height: 1;
   text-decoration: none;
   cursor: pointer;
 }
@@ -968,7 +1026,7 @@ kbd {
   background: var(--ns-paper);
   box-shadow: var(--ns-shadow);
   font-family: var(--ns-font-ui);
-  font-size: 0.7rem;
+  font-size: var(--ns-text-sm);
   -webkit-font-smoothing: none;
 }
 
@@ -977,7 +1035,8 @@ kbd {
   align-items: center;
   justify-content: space-between;
   gap: calc(var(--ns-unit) * 6);
-  padding: 2px 12px;
+  min-height: var(--ns-h-md);
+  padding: 0 12px;
   color: var(--ns-ink);
   text-decoration: none;
   white-space: nowrap;
@@ -1040,7 +1099,7 @@ kbd {
 
 .ns-alert__body p {
   margin: 0 0 calc(var(--ns-unit) * 3);
-  font-size: 0.82rem;
+  font-size: var(--ns-text-md);
 }
 
 .ns-alert__body p:last-child {
@@ -1049,20 +1108,26 @@ kbd {
 
 /* A flash strip, pinned or inline. */
 .ns-flash {
-  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  min-height: var(--ns-h-lg);
+  padding: 4px 10px;
   border: 1px solid var(--ns-ink);
+  border-radius: var(--ns-radius-surface);
   background: var(--ns-paper);
   box-shadow: var(--ns-shadow);
-  font-size: 0.78rem;
+  font-size: var(--ns-text-md);
 }
 
+/* The mark is a flex item now, so it needs a margin rather than a space. */
 .ns-flash::before {
-  content: "! ";
+  content: "!";
+  margin-right: 6px;
   font-weight: 700;
 }
 
 .ns-flash.is-notice::before {
-  content: "\2713\00a0";
+  content: "\2713";
 }
 
 .ns-flash.is-error {
@@ -1183,7 +1248,7 @@ kbd {
   padding: calc(var(--ns-unit) * 4);
   background: var(--ns-paper);
   font-family: var(--ns-font-mono);
-  font-size: 0.82rem;
+  font-size: var(--ns-text-md);
   line-height: 1.7;
 }
 
@@ -1215,7 +1280,7 @@ kbd {
 .ns-details > summary {
   list-style: none;
   cursor: pointer;
-  font-size: 0.82rem;
+  font-size: var(--ns-text-md);
 }
 
 .ns-details > summary::-webkit-details-marker {

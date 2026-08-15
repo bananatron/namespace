@@ -84,13 +84,23 @@ SHOTS["windows"] = """
     <div class="ns-window__bar">
       <button class="ns-window__close" aria-label="Close"></button>
       <span class="ns-window__title">Macintosh HD</span>
-      <button class="ns-window__shade" aria-label="Shade"></button>
+      <button class="ns-window__shade" aria-label="Minimise"></button>
       <button class="ns-window__zoom" aria-label="Zoom"></button>
     </div>
     <div class="ns-window__body">
-      <p style="margin:0;font-size:.82rem">The focused window keeps six stripes, both boxes and a hard shadow.</p>
+      <p style="margin:0">Close is an X, minimise is a bar, zoom is a square.</p>
     </div>
     <div class="ns-window__footer"><span>3 items</span><span>18.4 MB free</span></div>
+  </div>
+
+  <div class="ns-window" style="margin-bottom:22px">
+    <div class="ns-window__bar">
+      <button class="ns-window__close" aria-label="Close"></button>
+      <span class="ns-window__title">Just the one</span>
+    </div>
+    <div class="ns-window__body">
+      <p style="margin:0">Close is the only control anybody needs, so the other two are optional.</p>
+    </div>
   </div>
 
   <div class="ns-window is-inactive">
@@ -100,7 +110,7 @@ SHOTS["windows"] = """
       <button class="ns-window__zoom" aria-label="Zoom"></button>
     </div>
     <div class="ns-window__body">
-      <p style="margin:0;font-size:.82rem">The one behind loses all three.</p>
+      <p style="margin:0">The window behind drops its stripes, its controls and its shadow.</p>
     </div>
   </div>
 </div>
@@ -274,7 +284,7 @@ SHOTS["tags"] = """
   </div>
   <div class="ns-inline">
     <kbd>&#8984;</kbd><kbd>Shift</kbd><kbd>3</kbd>
-    <span class="ns-dim" style="font-size:.76rem">takes the picture</span>
+    <span class="ns-dim" style="font-size:var(--ns-text-md)">takes the picture</span>
   </div>
 </div>
 """
@@ -290,9 +300,9 @@ SHOTS["dither"] = """
     <div><div style="height:64px;border:1px solid var(--ns-ink);background:var(--ns-ink)"></div><p class="ns-small" style="margin:5px 0 0">100%</p></div>
   </div>
   <h2 style="margin-bottom:2px">Heading, Chicago first</h2>
-  <p style="margin:0 0 6px;font-size:.84rem">Body copy, mono always.</p>
+  <p style="margin:0 0 6px">Body copy, mono always.</p>
   <p class="ns-hint" style="margin:0 0 6px">a comment about the copy</p>
-  <p class="ns-dimmed" style="margin:0;font-size:.84rem">unavailable text is dithered, not faded</p>
+  <p class="ns-dimmed" style="margin:0">unavailable text is dithered, not faded</p>
 </div>
 """
 
@@ -305,7 +315,7 @@ SHOTS["tabs"] = """
       <span class="ns-tab">Memory</span>
     </div>
     <div class="ns-tab-panel">
-      <p style="margin:0 0 10px;font-size:.82rem">Tabs sit on the panel like paper on paper.</p>
+      <p style="margin:0 0 10px">Tabs sit on the panel like paper on paper.</p>
       <details class="ns-details" open>
         <summary>Advanced</summary>
         <p class="ns-hint" style="margin-top:6px">these settings are rarely needed</p>

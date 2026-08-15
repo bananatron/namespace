@@ -22,16 +22,21 @@ Open `index.html` to see every component on one page.
 
 A window is a box that admits it is a window.
 
-The focused one keeps six stripes, its corner boxes and a hard shadow, and the one behind it loses all three.
+The original Mac left its corner boxes empty and expected you to know, so these carry the marks people read now.
+
+Close is an X, minimise is a bar, zoom is a square, and close is the only one you have to ship.
+
+The window behind drops its stripes, its controls and its shadow.
 
 ![windows](docs/images/windows.png)
 
 ```html
 <div class="ns-window">
   <div class="ns-window__bar">
-    <button class="ns-window__close"></button>
+    <button class="ns-window__close" aria-label="Close"></button>
     <span class="ns-window__title">Macintosh HD</span>
-    <button class="ns-window__zoom"></button>
+    <button class="ns-window__shade" aria-label="Minimise"></button>
+    <button class="ns-window__zoom" aria-label="Zoom"></button>
   </div>
   <div class="ns-window__body">...</div>
   <div class="ns-window__footer"><span>3 items</span><span>18.4 MB free</span></div>
@@ -42,7 +47,9 @@ The focused one keeps six stripes, its corner boxes and a hard shadow, and the o
 
 Buttons are rectangles that agreed to be pressed.
 
-The default one wears a ring so your hands know where Return goes.
+Every variant is the same box, so a primary button is a colour change and nothing else.
+
+Nothing grows a ring, nothing gains a pixel, and a row of buttons never steps up and down.
 
 Disabled text is dithered, never faded.
 
@@ -107,6 +114,8 @@ Anything you cannot pick is painted with a 50% pattern instead of grey text.
 
 Tags carry a hash, badges carry a dot, keys carry a shadow.
 
+All three are the same height, the same size and the same corner, so they never drift apart on a shared line.
+
 ![tags](docs/images/tags.png)
 
 ## Tabs and empty states
@@ -153,7 +162,22 @@ Everything is a custom property, so override the ones you disagree with.
   --ns-ink: #000000;
   --ns-paper: #ffffff;
   --ns-danger: #8f2525;
-  --ns-radius-button: 6px;
+
+  /* Two corners, not four. Controls curve, surfaces do not. */
+  --ns-radius: 3px;
+  --ns-radius-surface: 0px;
+
+  /* Three heights. Everything clickable lands on one of them. */
+  --ns-h-lg: 28px;
+  --ns-h-md: 24px;
+  --ns-h-sm: 20px;
+
+  /* Four type steps, nothing in between. */
+  --ns-text-xs: 0.7rem;
+  --ns-text-sm: 0.8rem;
+  --ns-text-md: 0.9rem;
+  --ns-text-lg: 1.1rem;
+
   --ns-shadow: 2px 2px 0 var(--ns-ink);
   --ns-font-ui: "ChicagoFLF", "Chicago", "Geneva", monospace;
   --ns-font-mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -162,13 +186,19 @@ Everything is a custom property, so override the ones you disagree with.
 
 Change `--ns-ink` and the whole system follows it.
 
+Change `--ns-h-lg` and every button, input and select grows together.
+
 The heading stack asks for Chicago first and falls back to whatever mono you already have, so nothing is downloaded on your behalf.
 
 ## The rules
 
 Two colors, and dither for everything between them.
 
-Square for data, rounded for controls.
+One radius for controls, none for surfaces.
+
+Three control heights and four type steps, and no component invents a fifth.
+
+A state change is a colour change, so nothing resizes when you select it.
 
 Shadows are hard, offset two pixels, never blurred.
 

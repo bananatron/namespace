@@ -22,7 +22,7 @@
   .doc > section { margin-bottom: 2.5rem; }
   .swatch { display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: 8px; }
   .swatch div { height: 54px; border: 1px solid var(--ns-ink); }
-  .swatch p { margin: 4px 0 0; font-size: 0.62rem; }
+  .swatch p { margin: 4px 0 0; font-size: var(--ns-text-xs); }
 </style>
 </head>
 <body>
@@ -59,6 +59,7 @@
         <div class="ns-window__bar">
           <button class="ns-window__close" aria-label="Close"></button>
           <span class="ns-window__title">Untitled&nbsp;1</span>
+          <button class="ns-window__shade" aria-label="Minimise"></button>
           <button class="ns-window__zoom" aria-label="Zoom"></button>
         </div>
         <div class="ns-terminal">
@@ -79,7 +80,7 @@
           <button class="ns-window__zoom" aria-label="Zoom"></button>
         </div>
         <div class="ns-window__body">
-          <p style="margin:0;font-size:.82rem">An unfocused window drops its stripes and its shadow.</p>
+          <p style="margin:0">An unfocused window drops its stripes, its controls and its shadow.</p>
         </div>
       </div>
     </div>
@@ -261,7 +262,7 @@
         <span class="ns-tab">Memory</span>
       </div>
       <div class="ns-tab-panel">
-        <p style="margin:0;font-size:.82rem">Tabs sit on the panel like paper on paper.</p>
+        <p style="margin:0">Tabs sit on the panel like paper on paper.</p>
       </div>
     </div>
   </section>
