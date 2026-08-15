@@ -24,24 +24,57 @@
   .sheet > h3 { margin-top: 0; }
   .bare { padding: 0; border: 0; background: none; box-shadow: none; }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+  /* A photograph holds still: the cursor stays lit and the barber pole stops. */
+  .ns-cursor,
+  .ns-progress.is-indeterminate .ns-progress__bar { animation: none; }
 </style>
 </head>
 <body>
 <div class="sheet bare">
-  <div class="ns-window" style="margin-bottom:22px">
-    <div class="ns-window__bar">
-      <button class="ns-window__close" aria-label="Close"></button>
-      <span class="ns-window__title">Macintosh HD</span>
-      <button class="ns-window__shade" aria-label="Minimise"></button>
-      <button class="ns-window__zoom" aria-label="Zoom"></button>
+  <div class="ns-deck" style="--ns-deck-step:34px">
+    <div class="ns-window is-inactive">
+      <div class="ns-window__bar">
+        <button class="ns-window__close" aria-label="Close"></button>
+        <span class="ns-window__title">Backups</span>
+        <button class="ns-window__shade" aria-label="Minimise"></button>
+        <button class="ns-window__zoom" aria-label="Zoom"></button>
+      </div>
+      <nav class="ns-menubar">
+        <span class="ns-menubar__item is-static">Disk</span>
+        <span class="ns-menubar__item is-static">Schedule</span>
+      </nav>
+      <div class="ns-window__body">
+        <table class="ns-table">
+          <tbody>
+            <tr><td>Tuesday</td><td class="ns-num">1.2 GB</td></tr>
+            <tr><td>Monday</td><td class="ns-num">940 K</td></tr>
+            <tr><td>Sunday</td><td class="ns-num">2.8 GB</td></tr>
+            <tr><td>Saturday</td><td class="ns-num">1.1 GB</td></tr>
+            <tr><td>Friday</td><td class="ns-num">380 K</td></tr>
+            <tr><td>Thursday</td><td class="ns-num">2.0 GB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ns-window__footer"><span>6 sets</span><span>verified</span></div>
     </div>
-    <div class="ns-window__body">
-      <p style="margin:0">Close is an X, minimise is a bar, zoom is a square.</p>
+
+    <div class="ns-window">
+      <div class="ns-window__bar">
+        <button class="ns-window__close" aria-label="Close"></button>
+        <span class="ns-window__title">Macintosh HD</span>
+        <button class="ns-window__shade" aria-label="Minimise"></button>
+        <button class="ns-window__zoom" aria-label="Zoom"></button>
+      </div>
+      <div class="ns-window__body">
+        <p style="margin:0">Close is an X, minimise is a bar, zoom is a square.</p>
+        <p style="margin:6px 0 0" class="ns-dim">The window behind keeps its frame and loses its stripes,
+        its shadow, its marks and half its ink.</p>
+      </div>
+      <div class="ns-window__footer"><span>3 items</span><span>18.4 MB free</span></div>
     </div>
-    <div class="ns-window__footer"><span>3 items</span><span>18.4 MB free</span></div>
   </div>
 
-  <div class="ns-window" style="margin-bottom:22px">
+  <div class="ns-window">
     <div class="ns-window__bar">
       <button class="ns-window__close" aria-label="Close"></button>
       <span class="ns-window__title">Just the one</span>
@@ -50,17 +83,11 @@
       <p style="margin:0">Close is the only control anybody needs, so the other two are optional.</p>
     </div>
   </div>
-
-  <div class="ns-window is-inactive">
-    <div class="ns-window__bar">
-      <button class="ns-window__close" aria-label="Close"></button>
-      <span class="ns-window__title">Behind</span>
-      <button class="ns-window__zoom" aria-label="Zoom"></button>
-    </div>
-    <div class="ns-window__body">
-      <p style="margin:0">The window behind drops its stripes, its controls and its shadow.</p>
-    </div>
-  </div>
 </div>
+<script>
+  // The page measures itself so the camera can crop to it. Screenshots only.
+  document.documentElement.dataset.shotHeight =
+    Math.ceil(document.body.getBoundingClientRect().height);
+</script>
 </body>
 </html>

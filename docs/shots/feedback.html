@@ -24,6 +24,9 @@
   .sheet > h3 { margin-top: 0; }
   .bare { padding: 0; border: 0; background: none; box-shadow: none; }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+  /* A photograph holds still: the cursor stays lit and the barber pole stops. */
+  .ns-cursor,
+  .ns-progress.is-indeterminate .ns-progress__bar { animation: none; }
 </style>
 </head>
 <body>
@@ -43,5 +46,10 @@
   <div class="ns-progress is-indeterminate" style="margin-bottom:12px"><div class="ns-progress__bar"></div></div>
   <div class="ns-progress"><div class="ns-progress__bar" style="width:42%"></div></div>
 </div>
+<script>
+  // The page measures itself so the camera can crop to it. Screenshots only.
+  document.documentElement.dataset.shotHeight =
+    Math.ceil(document.body.getBoundingClientRect().height);
+</script>
 </body>
 </html>

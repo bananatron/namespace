@@ -28,6 +28,13 @@
   --ns-shadow: 2px 2px 0 var(--ns-ink);
   --ns-shadow-deep: 4px 4px 0 var(--ns-ink);
 
+  /* The mark inside a chip: the badge pip is drawn, not typed, so it centres
+     on the box instead of hanging off a baseline. */
+  --ns-pip: 6px;
+
+  /* How far each window in a deck steps down and across from the one behind. */
+  --ns-deck-step: calc(var(--ns-unit) * 6);
+
   /* Two corners, not four. Controls get one small modern radius and
      surfaces stay square, so nothing has to guess. */
   --ns-radius: 3px;
@@ -44,13 +51,31 @@
     ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --ns-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
     "Liberation Mono", monospace;
-  --ns-size: 15px;
 
-  /* Type scale. Four steps, nothing in between them. */
-  --ns-text-xs: 0.7rem;
-  --ns-text-sm: 0.8rem;
-  --ns-text-md: 0.9rem;
-  --ns-text-lg: 1.1rem;
+  /* One base, one scale. --ns-size sets the root, --ns-text-base is that root
+     expressed as a step, and every other step is a multiple of it. Nothing in
+     this file states a font size any other way, so a heading, a button and a
+     chip cannot drift apart, and moving the base moves all of them together. */
+  --ns-size: 15px;
+  --ns-text-base: 1rem;
+  --ns-text-xs: calc(var(--ns-text-base) * 0.7);
+  --ns-text-sm: calc(var(--ns-text-base) * 0.8);
+  --ns-text-md: calc(var(--ns-text-base) * 0.9);
+  --ns-text-lg: calc(var(--ns-text-base) * 1.2);
+  --ns-text-xl: calc(var(--ns-text-base) * 1.45);
+  --ns-text-2xl: calc(var(--ns-text-base) * 1.75);
+
+  /* The one relative step. Code set inside running text follows its host
+     rather than the scale, because it has to match the line it sits on. */
+  --ns-text-code: 0.9em;
+
+  /* The menu strip, used for the desktop bar and for the sub-nav under a
+     window title. Override these four and every strip on the page follows. */
+  --ns-nav-height: var(--ns-chrome-height);
+  --ns-nav-size: var(--ns-text-sm);
+  --ns-nav-pad: calc(var(--ns-unit) * 2);
+  --ns-nav-bg: var(--ns-paper);
+  --ns-nav-ink: var(--ns-ink);
 
   /* Ordered dither patterns, drawn as pixels rather than faked with opacity. */
   --ns-dither-12: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1H0zM2 2h1v1H2z' fill='%23000'/%3E%3C/svg%3E");
@@ -149,10 +174,12 @@ h6 {
   line-height: 1.2;
 }
 
-h1 { font-size: 1.6rem; }
-h2 { font-size: 1.2rem; }
-h3 { font-size: 1rem; }
-h4 { font-size: 0.85rem; }
+h1 { font-size: var(--ns-text-2xl); }
+h2 { font-size: var(--ns-text-xl); }
+h3 { font-size: var(--ns-text-lg); }
+h4 { font-size: var(--ns-text-base); }
+h5 { font-size: var(--ns-text-md); }
+h6 { font-size: var(--ns-text-sm); }
 
 p {
   margin: 0 0 calc(var(--ns-unit) * 3);
@@ -162,7 +189,7 @@ code,
 pre,
 samp {
   font-family: var(--ns-font-mono);
-  font-size: 0.86em;
+  font-size: var(--ns-text-code);
 }
 
 pre {
@@ -217,37 +244,70 @@ small,
 .ns-dither-75 { background-image: var(--ns-dither-75); }
 
 /* ==========================================================================
-   5. MENU BAR
+   5. MENU BAR AND SUB-NAV
    ========================================================================== */
 
+/* One strip does two jobs: the desktop menu bar across the top of a page, and
+   the sub-nav under a window title bar. Both are optional. A window with no
+   strip loses nothing, and a page with no menu bar is still a page.
+
+   Everything the strip draws comes out of the --ns-nav-* tokens, so a variant
+   is a token change rather than a second component. Set them on .ns-menubar
+   for one strip or on :root for all of them. */
 .ns-menubar {
   display: flex;
   align-items: stretch;
-  height: var(--ns-chrome-height);
-  border-bottom: 1px solid var(--ns-ink);
-  background: var(--ns-paper);
+  height: var(--ns-nav-height);
+  border-bottom: var(--ns-border) solid var(--ns-ink);
+  background: var(--ns-nav-bg);
+  color: var(--ns-nav-ink);
   font-family: var(--ns-font-ui);
-  font-size: var(--ns-text-sm);
+  font-size: var(--ns-nav-size);
   -webkit-font-smoothing: none;
   user-select: none;
 }
 
+/* An item is the same box whether you write it as a span, a link or a button,
+   so a strip can mix static labels with things that actually do something. */
 .ns-menubar__item {
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
-  padding: 0 calc(var(--ns-unit) * 2);
-  color: var(--ns-ink);
+  height: 100%;
+  margin: 0;
+  padding: 0 var(--ns-nav-pad);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  appearance: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
 }
 
+/* Highlight is the strip's own two colours, swapped. Invert the strip and the
+   highlight inverts with it, with nothing else to change. */
 .ns-menubar__item:hover,
 .ns-menubar__item.is-open,
 .ns-menubar__item.is-active {
-  background: var(--ns-ink);
-  color: var(--ns-paper);
+  background: var(--ns-nav-ink);
+  color: var(--ns-nav-bg);
 }
 
+/* A label that is not a control: a clock, a version, an app name. */
+.ns-menubar__item.is-static {
+  cursor: default;
+}
+
+.ns-menubar__item.is-static:hover {
+  background: none;
+  color: inherit;
+}
+
+/* The leading mark, if you want one. Optional, like everything else here. */
 .ns-menubar__mark {
   font-weight: 700;
 }
@@ -256,6 +316,38 @@ small,
 .ns-menubar__gap {
   flex: 1 1 auto;
 }
+
+/* Strip variants. Each one is a handful of tokens and no new rules. */
+.ns-menubar.is-inverted {
+  --ns-nav-bg: var(--ns-ink);
+  --ns-nav-ink: var(--ns-paper);
+}
+
+.ns-menubar.is-quiet {
+  --ns-nav-bg: var(--ns-wash);
+}
+
+.ns-menubar.is-tall {
+  --ns-nav-height: var(--ns-h-lg);
+}
+
+.ns-menubar.is-compact {
+  --ns-nav-height: var(--ns-h-sm);
+  --ns-nav-size: var(--ns-text-xs);
+}
+
+.ns-menubar.is-roomy {
+  --ns-nav-pad: calc(var(--ns-unit) * 3);
+}
+
+/* A strip that sits between two edges, such as a sub-nav under a title bar,
+   keeps its rule at the bottom only. A free-standing one takes a full box. */
+.ns-menubar.is-boxed {
+  border: var(--ns-border) solid var(--ns-ink);
+}
+
+.ns-menubar.is-center { justify-content: center; }
+.ns-menubar.is-end { justify-content: flex-end; }
 
 /* ==========================================================================
    6. WINDOW
@@ -386,24 +478,72 @@ small,
   font-size: var(--ns-text-xs);
 }
 
-/* An unfocused window loses its stripes, exactly like System 7. */
+/* An unfocused window loses its stripes and its shadow, exactly like System 7.
+   It keeps its frame and its layout, so the window behind reads as the quiet
+   one rather than the broken one, and nothing moves when it comes forward. */
 .ns-window.is-inactive {
   box-shadow: none;
 }
 
 .ns-window.is-inactive .ns-window__bar {
+  background-color: var(--ns-wash);
   background-image: none;
 }
 
 .ns-window.is-inactive .ns-window__title {
-  color: var(--ns-ink-faint);
+  background: none;
+  color: var(--ns-ink-soft);
   font-weight: 400;
 }
 
+/* The controls stay put as empty outlines. The Mac dropped them altogether;
+   keeping the boxes and losing the marks says the same thing without the
+   title bar rearranging itself every time focus changes. */
 .ns-window.is-inactive .ns-window__close,
 .ns-window.is-inactive .ns-window__zoom,
 .ns-window.is-inactive .ns-window__shade {
-  display: none;
+  border-color: var(--ns-ink-faint);
+  background: var(--ns-wash);
+  box-shadow: none;
+  color: var(--ns-ink-faint);
+  cursor: default;
+  pointer-events: none;
+}
+
+.ns-window.is-inactive .ns-window__close::before,
+.ns-window.is-inactive .ns-window__close::after,
+.ns-window.is-inactive .ns-window__zoom::after,
+.ns-window.is-inactive .ns-window__shade::after {
+  content: none;
+}
+
+/* Its contents step back with it, so the eye lands on the front window. */
+.ns-window.is-inactive .ns-window__body,
+.ns-window.is-inactive .ns-terminal,
+.ns-window.is-inactive .ns-window__footer {
+  color: var(--ns-ink-soft);
+}
+
+.ns-window.is-inactive .ns-menubar {
+  --ns-nav-bg: var(--ns-wash);
+  --ns-nav-ink: var(--ns-ink-soft);
+}
+
+/* Windows that overlap, the way a desktop actually looks. Children share one
+   cell and each one after the first steps down and across, so write the
+   window behind first and the front one last. */
+.ns-deck {
+  display: grid;
+  padding: 0 var(--ns-deck-step) var(--ns-deck-step) 0;
+}
+
+.ns-deck > * {
+  grid-area: 1 / 1;
+  align-self: start;
+}
+
+.ns-deck > * + * {
+  transform: translate(var(--ns-deck-step), var(--ns-deck-step));
 }
 
 /* ==========================================================================
@@ -772,7 +912,7 @@ input[type="submit"].ns-button {
 
 .ns-field input[type="file"] {
   font-family: var(--ns-font-mono);
-  font-size: 0.78rem;
+  font-size: var(--ns-text-sm);
 }
 
 /* Comment lines under a control, borrowed from the terminal. */
@@ -859,8 +999,16 @@ input[type="submit"].ns-button {
   color: var(--ns-paper);
 }
 
+/* The pip is drawn rather than typed. A bullet character hangs off the text
+   baseline and sits a fraction low next to capitals; a box with a radius
+   centres on the badge itself and stays centred in any font. */
 .ns-badge.is-live::before {
-  content: "\25CF";
+  content: "";
+  flex: 0 0 auto;
+  width: var(--ns-pip);
+  height: var(--ns-pip);
+  border-radius: 50%;
+  background: currentColor;
 }
 
 .ns-badge.is-quiet {
@@ -1070,6 +1218,48 @@ kbd {
   background: var(--ns-rule);
 }
 
+/* A menu that falls out of whatever you hang it on. Pointer, keyboard and an
+   .is-open class all open it, so it works with no JavaScript at all and still
+   takes a class when you have some. Wrap a trigger and a .ns-menu together:
+
+   <div class="ns-dropdown">
+     <button class="ns-menubar__item" aria-haspopup="true">File</button>
+     <div class="ns-menu">...</div>
+   </div> */
+.ns-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.ns-dropdown > .ns-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 40;
+  display: none;
+}
+
+.ns-dropdown:hover > .ns-menu,
+.ns-dropdown:focus-within > .ns-menu,
+.ns-dropdown.is-open > .ns-menu {
+  display: block;
+}
+
+/* Hang it off the right edge instead when the trigger is near one. */
+.ns-dropdown.is-end > .ns-menu {
+  right: 0;
+  left: auto;
+}
+
+/* In a strip the trigger stays inverted for as long as its menu is down. */
+.ns-menubar .ns-dropdown:hover > .ns-menubar__item,
+.ns-menubar .ns-dropdown:focus-within > .ns-menubar__item,
+.ns-menubar .ns-dropdown.is-open > .ns-menubar__item {
+  background: var(--ns-nav-ink);
+  color: var(--ns-nav-bg);
+}
+
 /* ==========================================================================
    14. DIALOGS AND NOTICES
    ========================================================================== */
@@ -1093,7 +1283,7 @@ kbd {
   border: 2px solid var(--ns-ink);
   border-radius: 50%;
   font-family: var(--ns-font-ui);
-  font-size: 1.4rem;
+  font-size: var(--ns-text-xl);
   font-weight: 700;
 }
 
@@ -1201,7 +1391,7 @@ kbd {
 .ns-stat strong {
   display: block;
   font-family: var(--ns-font-ui);
-  font-size: 1.7rem;
+  font-size: var(--ns-text-2xl);
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1.1;

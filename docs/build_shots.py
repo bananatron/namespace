@@ -1,11 +1,43 @@
 #!/usr/bin/env python3
-"""Writes one small HTML page per component group, used only to take README shots."""
+"""Writes one small HTML page per component group, used only to take README shots.
+
+    python3 docs/build_shots.py            writes docs/shots/*.html
+    python3 docs/build_shots.py --shoot    writes the pages, then photographs
+                                           them into docs/images/*.png at two
+                                           times pixel density
+
+Shooting needs a Chrome on PATH and nothing else. Each page reports its own
+height, so every image comes out cropped to its contents with no hand work.
+"""
 
 import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
 import textwrap
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "shots")
+IMAGES = os.path.join(HERE, "images")
+
+# Page widths in CSS pixels. Doubled by the device scale factor, these are the
+# widths the README has always used, so an image swap never reflows the page.
+WIDTHS = {
+    "hero": 845,
+    "windows": 705,
+    "buttons": 665,
+    "forms": 825,
+    "tables": 725,
+    "stats": 725,
+    "feedback": 645,
+    "menus": 545,
+    "tags": 565,
+    "dither": 745,
+    "tabs": 665,
+    "scroll": 605,
+}
 
 PAGE = """<!doctype html>
 <html lang="en">
@@ -33,10 +65,18 @@ PAGE = """<!doctype html>
   .sheet > h3 {{ margin-top: 0; }}
   .bare {{ padding: 0; border: 0; background: none; box-shadow: none; }}
   .cols {{ display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }}
+  /* A photograph holds still: the cursor stays lit and the barber pole stops. */
+  .ns-cursor,
+  .ns-progress.is-indeterminate .ns-progress__bar {{ animation: none; }}
 </style>
 </head>
 <body>
 {body}
+<script>
+  // The page measures itself so the camera can crop to it. Screenshots only.
+  document.documentElement.dataset.shotHeight =
+    Math.ceil(document.body.getBoundingClientRect().height);
+</script>
 </body>
 </html>
 """
@@ -51,13 +91,20 @@ SHOTS["hero"] = """
       <span class="ns-window__title">namespace</span>
       <button class="ns-window__zoom" aria-label="Zoom"></button>
     </div>
-    <nav class="ns-menubar" style="border-top:0">
-      <span class="ns-menubar__item ns-menubar__mark">&#9632;</span>
-      <span class="ns-menubar__item is-open">File</span>
-      <span class="ns-menubar__item">Edit</span>
-      <span class="ns-menubar__item">View</span>
+    <nav class="ns-menubar">
+      <a class="ns-menubar__item" href="#">File</a>
+      <a class="ns-menubar__item" href="#">Edit</a>
+      <a class="ns-menubar__item" href="#">View</a>
       <span class="ns-menubar__gap"></span>
-      <span class="ns-menubar__item">1 bit</span>
+      <div class="ns-dropdown is-end is-open">
+        <button class="ns-menubar__item" aria-haspopup="true" aria-expanded="true">1 bit</button>
+        <div class="ns-menu">
+          <span class="ns-menu__item">Copy the CSS <span>&#8984;C</span></span>
+          <span class="ns-menu__item">Read the docs <span>&#8984;D</span></span>
+          <div class="ns-menu__sep"></div>
+          <span class="ns-menu__item is-disabled">Second colour <span>&#8212;</span></span>
+        </div>
+      </div>
     </nav>
     <div class="ns-terminal">
       <p>a component library for people who miss both.</p>
@@ -80,37 +127,56 @@ SHOTS["hero"] = """
 
 SHOTS["windows"] = """
 <div class="sheet bare">
-  <div class="ns-window" style="margin-bottom:22px">
-    <div class="ns-window__bar">
-      <button class="ns-window__close" aria-label="Close"></button>
-      <span class="ns-window__title">Macintosh HD</span>
-      <button class="ns-window__shade" aria-label="Minimise"></button>
-      <button class="ns-window__zoom" aria-label="Zoom"></button>
+  <div class="ns-deck" style="--ns-deck-step:34px">
+    <div class="ns-window is-inactive">
+      <div class="ns-window__bar">
+        <button class="ns-window__close" aria-label="Close"></button>
+        <span class="ns-window__title">Backups</span>
+        <button class="ns-window__shade" aria-label="Minimise"></button>
+        <button class="ns-window__zoom" aria-label="Zoom"></button>
+      </div>
+      <nav class="ns-menubar">
+        <span class="ns-menubar__item is-static">Disk</span>
+        <span class="ns-menubar__item is-static">Schedule</span>
+      </nav>
+      <div class="ns-window__body">
+        <table class="ns-table">
+          <tbody>
+            <tr><td>Tuesday</td><td class="ns-num">1.2 GB</td></tr>
+            <tr><td>Monday</td><td class="ns-num">940 K</td></tr>
+            <tr><td>Sunday</td><td class="ns-num">2.8 GB</td></tr>
+            <tr><td>Saturday</td><td class="ns-num">1.1 GB</td></tr>
+            <tr><td>Friday</td><td class="ns-num">380 K</td></tr>
+            <tr><td>Thursday</td><td class="ns-num">2.0 GB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ns-window__footer"><span>6 sets</span><span>verified</span></div>
     </div>
-    <div class="ns-window__body">
-      <p style="margin:0">Close is an X, minimise is a bar, zoom is a square.</p>
+
+    <div class="ns-window">
+      <div class="ns-window__bar">
+        <button class="ns-window__close" aria-label="Close"></button>
+        <span class="ns-window__title">Macintosh HD</span>
+        <button class="ns-window__shade" aria-label="Minimise"></button>
+        <button class="ns-window__zoom" aria-label="Zoom"></button>
+      </div>
+      <div class="ns-window__body">
+        <p style="margin:0">Close is an X, minimise is a bar, zoom is a square.</p>
+        <p style="margin:6px 0 0" class="ns-dim">The window behind keeps its frame and loses its stripes,
+        its shadow, its marks and half its ink.</p>
+      </div>
+      <div class="ns-window__footer"><span>3 items</span><span>18.4 MB free</span></div>
     </div>
-    <div class="ns-window__footer"><span>3 items</span><span>18.4 MB free</span></div>
   </div>
 
-  <div class="ns-window" style="margin-bottom:22px">
+  <div class="ns-window">
     <div class="ns-window__bar">
       <button class="ns-window__close" aria-label="Close"></button>
       <span class="ns-window__title">Just the one</span>
     </div>
     <div class="ns-window__body">
       <p style="margin:0">Close is the only control anybody needs, so the other two are optional.</p>
-    </div>
-  </div>
-
-  <div class="ns-window is-inactive">
-    <div class="ns-window__bar">
-      <button class="ns-window__close" aria-label="Close"></button>
-      <span class="ns-window__title">Behind</span>
-      <button class="ns-window__zoom" aria-label="Zoom"></button>
-    </div>
-    <div class="ns-window__body">
-      <p style="margin:0">The window behind drops its stripes, its controls and its shadow.</p>
     </div>
   </div>
 </div>
@@ -249,24 +315,44 @@ SHOTS["feedback"] = """
 
 SHOTS["menus"] = """
 <div class="sheet bare">
-  <nav class="ns-menubar" style="border:1px solid var(--ns-ink);margin-bottom:0">
-    <span class="ns-menubar__item ns-menubar__mark">&#9632;</span>
-    <span class="ns-menubar__item is-open">File</span>
-    <span class="ns-menubar__item">Edit</span>
-    <span class="ns-menubar__item">View</span>
-    <span class="ns-menubar__item">Special</span>
+  <nav class="ns-menubar is-boxed">
+    <div class="ns-dropdown is-open">
+      <button class="ns-menubar__item" aria-haspopup="true" aria-expanded="true">File</button>
+      <div class="ns-menu" style="width:15rem">
+        <span class="ns-menu__item">New Window <span>&#8984;N</span></span>
+        <span class="ns-menu__item">Open <span>&#8984;O</span></span>
+        <div class="ns-menu__sep"></div>
+        <span class="ns-menu__item is-disabled">Print <span>&#8984;P</span></span>
+        <span class="ns-menu__item">Get Info <span>&#8984;I</span></span>
+        <div class="ns-menu__sep"></div>
+        <span class="ns-menu__item">Quit <span>&#8984;Q</span></span>
+      </div>
+    </div>
+    <button class="ns-menubar__item">Edit</button>
+    <button class="ns-menubar__item">View</button>
+    <button class="ns-menubar__item">Special</button>
     <span class="ns-menubar__gap"></span>
-    <span class="ns-menubar__item">4:02 PM</span>
+    <span class="ns-menubar__item is-static">4:02 PM</span>
   </nav>
-  <div class="ns-menu" style="width:15rem;margin-left:26px">
-    <span class="ns-menu__item">New Window <span>&#8984;N</span></span>
-    <span class="ns-menu__item">Open <span>&#8984;O</span></span>
-    <div class="ns-menu__sep"></div>
-    <span class="ns-menu__item is-disabled">Print <span>&#8984;P</span></span>
-    <span class="ns-menu__item">Get Info <span>&#8984;I</span></span>
-    <div class="ns-menu__sep"></div>
-    <span class="ns-menu__item">Quit <span>&#8984;Q</span></span>
-  </div>
+  <div style="height:168px"></div>
+</div>
+<div class="sheet">
+  <span class="ns-eyebrow" style="margin-bottom:10px">The same strip, other tokens</span>
+  <nav class="ns-menubar is-boxed is-quiet is-compact" style="margin-bottom:10px">
+    <span class="ns-menubar__item is-active">Files</span>
+    <span class="ns-menubar__item">Sharing</span>
+    <span class="ns-menubar__item">Memory</span>
+  </nav>
+  <nav class="ns-menubar is-boxed is-inverted is-tall is-roomy" style="margin-bottom:10px">
+    <span class="ns-menubar__item is-static">namespace</span>
+    <span class="ns-menubar__gap"></span>
+    <span class="ns-menubar__item">Docs</span>
+    <span class="ns-menubar__item is-active">Source</span>
+  </nav>
+  <nav class="ns-menubar is-boxed is-end">
+    <span class="ns-menubar__item">Undo</span>
+    <span class="ns-menubar__item">Redo</span>
+  </nav>
 </div>
 """
 
@@ -358,13 +444,70 @@ SHOTS["scroll"] = """
 """
 
 
+def find_chrome():
+    for name in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser"):
+        found = shutil.which(name)
+        if found:
+            return found
+    sys.exit("no Chrome on PATH, so there is nothing to photograph with")
+
+
+def run_chrome(chrome, url, profile, *flags):
+    return subprocess.run(
+        [
+            chrome,
+            "--headless",
+            "--no-sandbox",
+            "--disable-gpu",
+            "--hide-scrollbars",
+            "--user-data-dir=" + profile,
+            "--virtual-time-budget=4000",
+            *flags,
+            url,
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+
+
+def shoot(name, path):
+    """Photographs one page at two times pixel density, cropped to its contents."""
+    chrome = find_chrome()
+    url = "file://" + path
+    with tempfile.TemporaryDirectory() as profile:
+        dom = run_chrome(chrome, url, profile, "--dump-dom")
+        found = re.search(r'data-shot-height="(\d+)"', dom)
+        if not found:
+            sys.exit("%s never reported a height" % name)
+        height = int(found.group(1))
+        image = os.path.join(IMAGES, name + ".png")
+        run_chrome(
+            chrome,
+            url,
+            profile,
+            "--force-device-scale-factor=2",
+            "--window-size=%d,%d" % (WIDTHS.get(name, 700), height),
+            "--screenshot=" + image,
+        )
+    return image, WIDTHS.get(name, 700) * 2, height * 2
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
+    pages = []
     for name, body in SHOTS.items():
         path = os.path.join(OUT, name + ".html")
         with open(path, "w") as fh:
             fh.write(PAGE.format(name=name, body=textwrap.dedent(body).strip()))
         print("wrote", path)
+        pages.append((name, path))
+
+    if "--shoot" in sys.argv:
+        os.makedirs(IMAGES, exist_ok=True)
+        for name, path in pages:
+            image, w, h = shoot(name, path)
+            print("shot ", image, "%dx%d" % (w, h))
 
 
 if __name__ == "__main__":

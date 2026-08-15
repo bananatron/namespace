@@ -1,0 +1,39 @@
+#!/bin/bash
+set -e
+
+echo "Running linting checks..."
+
+# Check Python syntax
+echo "Checking Python files..."
+python3 -m py_compile docs/build_shots.py
+
+# Check HTML files for basic validity
+echo "Checking HTML files..."
+for html_file in index.html docs/shots/*.html; do
+  if [ -f "$html_file" ]; then
+    # Basic check: ensure HTML files have opening and closing tags
+    if ! grep -q "<html\|<!DOCTYPE" "$html_file" 2>/dev/null; then
+      # Some generated files might not have full HTML structure, just check they're valid
+      if ! grep -q "<" "$html_file" 2>/dev/null; then
+        echo "Error: $html_file appears to be invalid"
+        exit 1
+      fi
+    fi
+  fi
+done
+
+# Check CSS file for basic syntax (just ensure it can be parsed)
+echo "Checking CSS files..."
+for css_file in namespace.css; do
+  if [ -f "$css_file" ]; then
+    # Basic syntax check: ensure braces are balanced
+    open_braces=$(grep -o "{" "$css_file" | wc -l)
+    close_braces=$(grep -o "}" "$css_file" | wc -l)
+    if [ "$open_braces" -ne "$close_braces" ]; then
+      echo "Error: Unbalanced braces in $css_file"
+      exit 1
+    fi
+  fi
+done
+
+echo "All checks passed!"

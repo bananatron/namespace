@@ -24,6 +24,9 @@
   .sheet > h3 { margin-top: 0; }
   .bare { padding: 0; border: 0; background: none; box-shadow: none; }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+  /* A photograph holds still: the cursor stays lit and the barber pole stops. */
+  .ns-cursor,
+  .ns-progress.is-indeterminate .ns-progress__bar { animation: none; }
 </style>
 </head>
 <body>
@@ -34,13 +37,20 @@
       <span class="ns-window__title">namespace</span>
       <button class="ns-window__zoom" aria-label="Zoom"></button>
     </div>
-    <nav class="ns-menubar" style="border-top:0">
-      <span class="ns-menubar__item ns-menubar__mark">&#9632;</span>
-      <span class="ns-menubar__item is-open">File</span>
-      <span class="ns-menubar__item">Edit</span>
-      <span class="ns-menubar__item">View</span>
+    <nav class="ns-menubar">
+      <a class="ns-menubar__item" href="#">File</a>
+      <a class="ns-menubar__item" href="#">Edit</a>
+      <a class="ns-menubar__item" href="#">View</a>
       <span class="ns-menubar__gap"></span>
-      <span class="ns-menubar__item">1 bit</span>
+      <div class="ns-dropdown is-end is-open">
+        <button class="ns-menubar__item" aria-haspopup="true" aria-expanded="true">1 bit</button>
+        <div class="ns-menu">
+          <span class="ns-menu__item">Copy the CSS <span>&#8984;C</span></span>
+          <span class="ns-menu__item">Read the docs <span>&#8984;D</span></span>
+          <div class="ns-menu__sep"></div>
+          <span class="ns-menu__item is-disabled">Second colour <span>&#8212;</span></span>
+        </div>
+      </div>
     </nav>
     <div class="ns-terminal">
       <p>a component library for people who miss both.</p>
@@ -59,5 +69,10 @@
     <div class="ns-window__footer"><span>12 components</span><span>one file</span></div>
   </div>
 </div>
+<script>
+  // The page measures itself so the camera can crop to it. Screenshots only.
+  document.documentElement.dataset.shotHeight =
+    Math.ceil(document.body.getBoundingClientRect().height);
+</script>
 </body>
 </html>

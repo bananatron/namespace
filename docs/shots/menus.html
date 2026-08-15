@@ -24,28 +24,56 @@
   .sheet > h3 { margin-top: 0; }
   .bare { padding: 0; border: 0; background: none; box-shadow: none; }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+  /* A photograph holds still: the cursor stays lit and the barber pole stops. */
+  .ns-cursor,
+  .ns-progress.is-indeterminate .ns-progress__bar { animation: none; }
 </style>
 </head>
 <body>
 <div class="sheet bare">
-  <nav class="ns-menubar" style="border:1px solid var(--ns-ink);margin-bottom:0">
-    <span class="ns-menubar__item ns-menubar__mark">&#9632;</span>
-    <span class="ns-menubar__item is-open">File</span>
-    <span class="ns-menubar__item">Edit</span>
-    <span class="ns-menubar__item">View</span>
-    <span class="ns-menubar__item">Special</span>
+  <nav class="ns-menubar is-boxed">
+    <div class="ns-dropdown is-open">
+      <button class="ns-menubar__item" aria-haspopup="true" aria-expanded="true">File</button>
+      <div class="ns-menu" style="width:15rem">
+        <span class="ns-menu__item">New Window <span>&#8984;N</span></span>
+        <span class="ns-menu__item">Open <span>&#8984;O</span></span>
+        <div class="ns-menu__sep"></div>
+        <span class="ns-menu__item is-disabled">Print <span>&#8984;P</span></span>
+        <span class="ns-menu__item">Get Info <span>&#8984;I</span></span>
+        <div class="ns-menu__sep"></div>
+        <span class="ns-menu__item">Quit <span>&#8984;Q</span></span>
+      </div>
+    </div>
+    <button class="ns-menubar__item">Edit</button>
+    <button class="ns-menubar__item">View</button>
+    <button class="ns-menubar__item">Special</button>
     <span class="ns-menubar__gap"></span>
-    <span class="ns-menubar__item">4:02 PM</span>
+    <span class="ns-menubar__item is-static">4:02 PM</span>
   </nav>
-  <div class="ns-menu" style="width:15rem;margin-left:26px">
-    <span class="ns-menu__item">New Window <span>&#8984;N</span></span>
-    <span class="ns-menu__item">Open <span>&#8984;O</span></span>
-    <div class="ns-menu__sep"></div>
-    <span class="ns-menu__item is-disabled">Print <span>&#8984;P</span></span>
-    <span class="ns-menu__item">Get Info <span>&#8984;I</span></span>
-    <div class="ns-menu__sep"></div>
-    <span class="ns-menu__item">Quit <span>&#8984;Q</span></span>
-  </div>
+  <div style="height:168px"></div>
 </div>
+<div class="sheet">
+  <span class="ns-eyebrow" style="margin-bottom:10px">The same strip, other tokens</span>
+  <nav class="ns-menubar is-boxed is-quiet is-compact" style="margin-bottom:10px">
+    <span class="ns-menubar__item is-active">Files</span>
+    <span class="ns-menubar__item">Sharing</span>
+    <span class="ns-menubar__item">Memory</span>
+  </nav>
+  <nav class="ns-menubar is-boxed is-inverted is-tall is-roomy" style="margin-bottom:10px">
+    <span class="ns-menubar__item is-static">namespace</span>
+    <span class="ns-menubar__gap"></span>
+    <span class="ns-menubar__item">Docs</span>
+    <span class="ns-menubar__item is-active">Source</span>
+  </nav>
+  <nav class="ns-menubar is-boxed is-end">
+    <span class="ns-menubar__item">Undo</span>
+    <span class="ns-menubar__item">Redo</span>
+  </nav>
+</div>
+<script>
+  // The page measures itself so the camera can crop to it. Screenshots only.
+  document.documentElement.dataset.shotHeight =
+    Math.ceil(document.body.getBoundingClientRect().height);
+</script>
 </body>
 </html>

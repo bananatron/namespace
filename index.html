@@ -28,13 +28,21 @@
 <body>
 
 <nav class="ns-menubar">
-  <span class="ns-menubar__item ns-menubar__mark">&#9632;</span>
-  <a class="ns-menubar__item is-open" href="#top">File</a>
+  <div class="ns-dropdown">
+    <button class="ns-menubar__item" aria-haspopup="true">File</button>
+    <div class="ns-menu">
+      <a class="ns-menu__item" href="#top">Top <span>&#8984;1</span></a>
+      <a class="ns-menu__item" href="#chrome">Chrome <span>&#8984;2</span></a>
+      <a class="ns-menu__item" href="#controls">Controls <span>&#8984;3</span></a>
+      <div class="ns-menu__sep"></div>
+      <a class="ns-menu__item" href="#feedback">Feedback <span>&#8984;4</span></a>
+    </div>
+  </div>
   <a class="ns-menubar__item" href="#controls">Edit</a>
   <a class="ns-menubar__item" href="#chrome">View</a>
   <a class="ns-menubar__item" href="#feedback">Special</a>
   <span class="ns-menubar__gap"></span>
-  <span class="ns-menubar__item">namespace 1.0</span>
+  <span class="ns-menubar__item is-static">namespace 1.0</span>
 </nav>
 
 <div class="doc" id="top">
@@ -54,7 +62,34 @@
     <span class="ns-eyebrow">Chrome</span>
     <h2>Windows</h2>
 
-    <div class="ns-stack">
+    <div class="ns-deck">
+      <div class="ns-window is-inactive">
+        <div class="ns-window__bar">
+          <button class="ns-window__close" aria-label="Close"></button>
+          <span class="ns-window__title">Background</span>
+          <button class="ns-window__shade" aria-label="Minimise"></button>
+          <button class="ns-window__zoom" aria-label="Zoom"></button>
+        </div>
+        <nav class="ns-menubar">
+          <span class="ns-menubar__item is-static">Disk</span>
+          <span class="ns-menubar__item is-static">Schedule</span>
+        </nav>
+        <div class="ns-window__body">
+          <table class="ns-table">
+            <tbody>
+              <tr><td>Tuesday</td><td class="ns-num">1.2 GB</td></tr>
+              <tr><td>Monday</td><td class="ns-num">940 K</td></tr>
+              <tr><td>Sunday</td><td class="ns-num">2.8 GB</td></tr>
+              <tr><td>Saturday</td><td class="ns-num">1.1 GB</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ns-window__footer">
+          <span>4 sets</span>
+          <span>verified</span>
+        </div>
+      </div>
+
       <div class="ns-window">
         <div class="ns-window__bar">
           <button class="ns-window__close" aria-label="Close"></button>
@@ -72,17 +107,75 @@
           <span>18.4 MB free</span>
         </div>
       </div>
+    </div>
+    <p class="ns-hint">the window behind keeps its frame and loses its stripes, its shadow, its marks and half its ink</p>
+  </section>
 
-      <div class="ns-window is-inactive">
+  <!-- SUB-NAV ------------------------------------------------------------ -->
+  <section id="subnav">
+    <span class="ns-eyebrow">Chrome</span>
+    <h2>Sub-navs and drop-downs</h2>
+    <p>The strip under a title bar is optional. Leave it out and the window is still a window. Keep it and
+      it is the same component as the menu bar at the top of this page, drawn from four tokens you can
+      change per strip or all at once.</p>
+
+    <div class="ns-stack">
+      <div class="ns-window">
         <div class="ns-window__bar">
           <button class="ns-window__close" aria-label="Close"></button>
-          <span class="ns-window__title">Background</span>
+          <span class="ns-window__title">Finder</span>
           <button class="ns-window__zoom" aria-label="Zoom"></button>
         </div>
+        <nav class="ns-menubar">
+          <div class="ns-dropdown">
+            <button class="ns-menubar__item" aria-haspopup="true">File</button>
+            <div class="ns-menu">
+              <a class="ns-menu__item" href="#subnav">New Window <span>&#8984;N</span></a>
+              <a class="ns-menu__item" href="#subnav">Open <span>&#8984;O</span></a>
+              <div class="ns-menu__sep"></div>
+              <span class="ns-menu__item is-disabled">Print <span>&#8984;P</span></span>
+              <a class="ns-menu__item" href="#subnav">Get Info <span>&#8984;I</span></a>
+            </div>
+          </div>
+          <div class="ns-dropdown">
+            <button class="ns-menubar__item" aria-haspopup="true">View</button>
+            <div class="ns-menu">
+              <a class="ns-menu__item" href="#subnav">as Icons</a>
+              <a class="ns-menu__item" href="#subnav">as List <span>&#10003;</span></a>
+            </div>
+          </div>
+          <span class="ns-menubar__gap"></span>
+          <div class="ns-dropdown is-end">
+            <button class="ns-menubar__item" aria-haspopup="true">1 bit</button>
+            <div class="ns-menu">
+              <a class="ns-menu__item" href="#subnav">Copy the CSS <span>&#8984;C</span></a>
+              <a class="ns-menu__item" href="#subnav">Read the docs <span>&#8984;D</span></a>
+            </div>
+          </div>
+        </nav>
         <div class="ns-window__body">
-          <p style="margin:0">An unfocused window drops its stripes, its controls and its shadow.</p>
+          <p style="margin:0">Hover or tab into a title above. The menu falls out of it with no JavaScript,
+            and an <code>.is-open</code> class holds it down when you have some.</p>
         </div>
       </div>
+
+      <nav class="ns-menubar is-boxed is-quiet is-compact">
+        <span class="ns-menubar__item is-active">Files</span>
+        <span class="ns-menubar__item">Sharing</span>
+        <span class="ns-menubar__item">Memory</span>
+      </nav>
+
+      <nav class="ns-menubar is-boxed is-inverted is-tall is-roomy">
+        <span class="ns-menubar__item is-static">namespace</span>
+        <span class="ns-menubar__gap"></span>
+        <span class="ns-menubar__item">Docs</span>
+        <span class="ns-menubar__item is-active">Source</span>
+      </nav>
+
+      <nav class="ns-menubar is-boxed is-end">
+        <span class="ns-menubar__item">Undo</span>
+        <span class="ns-menubar__item">Redo</span>
+      </nav>
     </div>
   </section>
 
@@ -226,13 +319,25 @@
       <div class="ns-flash is-notice">Saved to Macintosh HD.</div>
       <div class="ns-flash is-error">Could not reach the server.</div>
 
-      <div class="ns-menu" style="width:14rem">
-        <a class="ns-menu__item" href="#">New Window <span>&#8984;N</span></a>
-        <a class="ns-menu__item" href="#">Open <span>&#8984;O</span></a>
-        <div class="ns-menu__sep"></div>
-        <span class="ns-menu__item is-disabled">Print <span>&#8984;P</span></span>
-        <a class="ns-menu__item" href="#">Get Info <span>&#8984;I</span></a>
+      <div class="ns-inline">
+        <div class="ns-menu" style="width:14rem">
+          <a class="ns-menu__item" href="#">New Window <span>&#8984;N</span></a>
+          <a class="ns-menu__item" href="#">Open <span>&#8984;O</span></a>
+          <div class="ns-menu__sep"></div>
+          <span class="ns-menu__item is-disabled">Print <span>&#8984;P</span></span>
+          <a class="ns-menu__item" href="#">Get Info <span>&#8984;I</span></a>
+        </div>
+
+        <div class="ns-dropdown">
+          <button class="ns-button" aria-haspopup="true">Sort by</button>
+          <div class="ns-menu">
+            <a class="ns-menu__item" href="#feedback">Name <span>&#10003;</span></a>
+            <a class="ns-menu__item" href="#feedback">Date</a>
+            <a class="ns-menu__item" href="#feedback">Size</a>
+          </div>
+        </div>
       </div>
+      <p class="ns-hint">the same drop-down hangs off a button, a menu bar item or anything else you wrap</p>
 
       <div class="ns-progress is-indeterminate"><div class="ns-progress__bar"></div></div>
       <div class="ns-progress"><div class="ns-progress__bar" style="width:42%"></div></div>
